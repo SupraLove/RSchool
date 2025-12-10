@@ -122,8 +122,8 @@ export default function SignUpForm() {
                       onClick={() => field.onChange(m.id)}
                       className={`px-3 py-1 rounded-full border text-sm ${
                         field.value === m.id
-                          ? "bg-black text-white"
-                          : "bg-white text-black border-gray-300"
+                          ? "bg-primary text-white border-primary"
+                          : "border-primary text-primary hover:bg-violet-50"
                       }`}
                     >
                       {m.label}

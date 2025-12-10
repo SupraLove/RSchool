@@ -2,66 +2,71 @@
 
 import Image from "next/image";
 import SignUpForm from "./SignUpForm";
-
-const features = [
-  "Приведи друга - получи бесплатное индивидуальное занятие",
-  "Стоимость занятий закрепляется на весь учебный год",
-];
+import { Award, BookOpen, Star, Users } from "lucide-react";
 
 export function SectionOne() {
   return (
-    <section
-      className="
-        bg-primary-foreground 
-        grid grid-cols-2 
-        justify-items-center 
-        items-center
-        rounded-lg 
-        mx-4 
-        h-[700px]
+    <section className="relative min-h-screen flex items-center overflow-hidden pt-20">
+      <div className="absolute inset-0 bg-gradient-to-br from-violet-50 via-purple-50 to-pink-50">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-violet-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob" />
+        <div className="absolute top-40 right-10 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000" />
+        <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <Star className="w-5 h-5 text-yellow-500" />
+          <span className="text-sm font-semibold text-gray-700">
+            Лучшая онлайн школа 2024
+          </span>
+        </div>
 
-        /* Мобильная версия — столбик */
-        sm:grid-cols-1 sm:h-auto sm:py-10 
-        md:grid-cols-1 md:h-auto md:py-10 
-      "
-    >
-      <div className="text-center self-center pl-8 xl:pl-0 sm:pl-0 sm:order-1">
-        <p className="text-6xl 2xl:text-4xl xl:text-5xl lg:text-2xl md:text-4xl sm:text-2xl mx-auto max-w-[80%] text-white leading-tight">
-          <span className="bg-white/70 rounded-full 2xl:text-3xl px-3 text-primary-foreground">
+        <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+          <span className="bg-gradient-to-r from-violet-600 to-purple-600 bg-clip-text text-transparent">
             Индивидуальные
-          </span>{" "}
-          онлайн-занятия с репетитором для 5−11 классов
+          </span>
+          <br />
+          <span className="text-gray-900">онлайн-занятия с репетитором</span>
+        </h1>
+
+        <p className="text-xl text-gray-600 leading-relaxed">
+          Для учеников 5-11 классов. Когда всё внимание — только вам!
         </p>
 
-        <p className="text-2xl text-white lg:text-xl mt-7 sm:text-lg mx-auto max-w-[70%] leading-relaxed">
-          <span className="inline bg-violet-400 rounded-full px-2">
-            Когда всё внимание - только Вам!
-          </span>{" "}
-        </p>
-
-        <div className="flex flex-col gap-5 mt-7 justify-center sm:items-center">
-          {features.map((text, i) => (
+        {/* Features */}
+        <div className="space-y-4">
+          {[
+            "🤍 Приведи друга - получи бесплатное индивидуальное занятие",
+            "🤍 Стоимость занятий закрепляется на весь учебный год",
+          ].map((text, i) => (
             <div
               key={i}
-              className="
-        bg-white/70 rounded-2xl 
-        flex flex-col justify-between text-left 
-        p-3 
-        w-[85%] max-w-[600px] mx-auto
-        sm:w-[90%] sm:max-w-[340px]
-      "
+              className="flex items-center space-x-3 p-4 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl transition-shadow"
             >
-              <div className="flex items-center gap-2 justify-center">
-                <span className="text-xl">🤍</span>
-                <p className="text-violet-400 font-semibold sm:text-center">
-                  {text}
-                </p>
+              <span className="text-lg">{text}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-3 gap-4">
+          {[
+            { icon: Users, value: "347+", label: "Учеников" },
+            { icon: BookOpen, value: "11", label: "Предметов" },
+            { icon: Award, value: "5★", label: "Рейтинг" },
+          ].map((stat, i) => (
+            <div
+              key={i}
+              className="text-center p-4 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg"
+            >
+              <stat.icon className="w-8 h-8 mx-auto mb-2 text-violet-600" />
+              <div className="text-2xl font-bold text-gray-900">
+                {stat.value}
               </div>
+              <div className="text-sm text-gray-600">{stat.label}</div>
             </div>
           ))}
         </div>
       </div>
-
       <div
         className="
           relative 
