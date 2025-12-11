@@ -9,6 +9,13 @@ import Link from "next/link";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -22,7 +29,11 @@ export function Header() {
   }, [isOpen]);
 
   return (
-    <div className="flex justify-between items-center lg:px-16 md:px-4 xl:px-32 px-58 py-1 sm:justify-between bg-white mx-4 shadow-sm rounded-lg my-4">
+    <div
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-white/80 backdrop-blur-lg shadow-lg" : "bg-transparent"
+      }`}
+    >
       <Link href="/" className="hover:opacity-80">
         <div className="relative lg:w-28 md:w-24  lg:h-16 w-36 h-16">
           <Image
